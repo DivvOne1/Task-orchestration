@@ -6,10 +6,11 @@ RUN apk add --no-cache \
     curl \
     git \
     libpq-dev \
+    linux-headers \
     postgresql-client \
     unzip \
     zip \
-    && docker-php-ext-install pdo_pgsql
+    && docker-php-ext-install pdo_pgsql sockets
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
