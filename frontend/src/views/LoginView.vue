@@ -33,8 +33,10 @@ async function submit() {
 <template>
   <section class="page auth-page">
     <div class="panel form-panel">
-      <p class="eyebrow">Auth</p>
-      <h2>Sign in</h2>
+      <div class="auth-header">
+        <p class="eyebrow">Auth</p>
+        <h2>Sign in</h2>
+      </div>
       <form class="form-grid" @submit.prevent="submit">
         <input v-model="form.email" class="input" type="email" placeholder="Email" />
         <input v-model="form.password" class="input" type="password" placeholder="Password" />
@@ -43,6 +45,7 @@ async function submit() {
           {{ loading ? 'Signing in...' : 'Login' }}
         </button>
       </form>
+      <p>Нет аккаунта? <RouterLink class="auth-link" to="/register">Зарегистрироваться</RouterLink></p>
     </div>
   </section>
 </template>

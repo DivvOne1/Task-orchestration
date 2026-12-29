@@ -13,16 +13,15 @@ async function handleLogout() {
 </script>
 
 <template>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div>
-        <p class="eyebrow">TaskFlow</p>
-        <h1>Task orchestration for small teams</h1>
+  <div class="app-shell" :class="{ 'app-shell--guest': !auth.isAuthenticated }">
+    <aside v-if="auth.isAuthenticated" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-brand__name">TaskFlow</span>
+        <span class="sidebar-brand__description">Task orchestration for small teams</span>
         <p class="sidebar-copy">
           Laravel API, Vue dashboard, RabbitMQ notifications and Go background processing in one workspace.
         </p>
       </div>
-
       <nav class="sidebar-nav">
         <RouterLink to="/">Dashboard</RouterLink>
         <RouterLink to="/projects">Projects</RouterLink>
